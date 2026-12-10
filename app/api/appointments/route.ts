@@ -14,6 +14,10 @@ interface AppointmentPayload {
   consent?: boolean;
 }
 
+const noStoreHeaders = {
+  'Cache-Control': 'no-store',
+};
+
 export async function POST(request: NextRequest) {
   let body: AppointmentPayload;
   try {
@@ -21,7 +25,7 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json(
       { ok: false, error: 'Invalid request payload.' },
-      { status: 400 }
+      { status: 400, headers: noStoreHeaders }
     );
   }
 
@@ -51,14 +55,14 @@ export async function POST(request: NextRequest) {
   if (!fullName || fullName.length > 120) {
     return NextResponse.json(
       { ok: false, error: 'Please provide your full name.' },
-      { status: 400 }
+      { status: 400, headers: noStoreHeaders }
     );
   }
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
     return NextResponse.json(
       { ok: false, error: 'Please provide a valid email address.' },
-      { status: 400 }
+      { status: 400, headers: noStoreHeaders }
     );
   }
 
@@ -66,21 +70,21 @@ export async function POST(request: NextRequest) {
   if (!phone || digitCount < 7 || phone.length > 40) {
     return NextResponse.json(
       { ok: false, error: 'Please provide a valid phone number.' },
-      { status: 400 }
+      { status: 400, headers: noStoreHeaders }
     );
   }
 
   if (inquiryType === 'general' && !concern) {
     return NextResponse.json(
       { ok: false, error: 'Please enter your question or message.' },
-      { status: 400 }
+      { status: 400, headers: noStoreHeaders }
     );
   }
 
   if (!consent) {
     return NextResponse.json(
       { ok: false, error: 'Consent is required before submitting your request.' },
-      { status: 400 }
+      { status: 400, headers: noStoreHeaders }
     );
   }
 
@@ -101,6 +105,6 @@ export async function POST(request: NextRequest) {
         receivedAt: new Date().toISOString(),
       },
     },
-    { status: 201 }
+    { status: 201, headers: noStoreHeaders }
   );
 }

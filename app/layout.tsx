@@ -1,10 +1,16 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/app/components/SiteHeader';
 import { SiteFooter } from '@/app/components/SiteFooter';
 import { clinicInfo, getSiteUrl } from '@/app/data/clinic';
 import { buildClinicJsonLd, buildWebSiteJsonLd } from '@/app/lib/seo';
+
+export const viewport: Viewport = {
+  themeColor: '#FAF9F6',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 const fraunces = Fraunces({
   subsets: ['latin'],

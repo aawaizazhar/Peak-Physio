@@ -1,0 +1,5 @@
+.aistudio
+.playwright-cli
+docs
+*.log
+tsconfig.tsbuildinfo

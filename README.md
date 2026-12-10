@@ -153,9 +153,11 @@ An evidence-based physiotherapy clinic website and patient appointment request p
 │   │   └── page.tsx                    # Alternating editorial services index
 │   ├── terms/
 │   │   └── page.tsx                    # Website & scheduling terms of service
+│   ├── apple-icon.tsx                  # Static/Edge PNG Apple touch icon (180x180)
 │   ├── error.tsx                       # App Router client error recovery boundary
 │   ├── globals.css                     # Tailwind CSS v4 theme tokens, @layer base, .cv-auto, reduced motion
-│   ├── layout.tsx                      # Root HTML, fonts, global metadata, JSON-LD, shared Header/Footer
+│   ├── icon.tsx                        # PNG favicon generator (32x32)
+│   ├── layout.tsx                      # Root HTML, viewport, fonts, metadata, JSON-LD, shared Header/Footer
 │   ├── not-found.tsx                   # Custom 404 page
 │   ├── page.tsx                        # Homepage
 │   ├── robots.ts                       # Static robots.txt generator (disallows /api/)
@@ -165,12 +167,14 @@ An evidence-based physiotherapy clinic website and patient appointment request p
 ├── public/
 │   └── images/                         # 8 optimized JPEG clinic photographs
 ├── .env.example                        # Sample environment variables (optional site URL config)
+├── .vercelignore                       # Excludes docs screenshots and workspace artifacts on Vercel deploy
 ├── eslint.config.mjs                   # ESLint 9 flat config extending eslint-config-next
 ├── metadata.json                       # App metadata manifest
 ├── next.config.mjs                     # AVIF/WebP image config, caching/security headers, Turbopack
-├── package.json                        # Project dependencies and npm scripts
+├── package.json                        # Project dependencies, Node >=20 engine, and npm scripts
 ├── postcss.config.mjs                  # PostCSS config with @tailwindcss/postcss and autoprefixer
-└── tsconfig.json                       # Strict TypeScript compiler & @/* path alias config
+├── tsconfig.json                       # Strict TypeScript compiler & @/* path alias config
+└── vercel.json                         # Vercel Next.js preset & Toronto (yyz1) serverless region
 ```
 
 ---
@@ -193,7 +197,7 @@ npm install
 ```
 
 ### 3. Environment Configuration
-No environment variables are strictly required to run Peak Physio locally—`getSiteUrl()` falls back to `https://peakphysio.com` automatically.
+No environment variables are strictly required to run Peak Physio locally or on Vercel—`getSiteUrl()` automatically resolves `VERCEL_PROJECT_PRODUCTION_URL` and `VERCEL_URL` on Vercel deployments, falling back to `https://peakphysio.com` locally.
 
 If you want canonical URLs, Open Graph tags, `robots.txt`, and `sitemap.xml` to point to a custom domain, copy `.env.example` to `.env.local`:
 
@@ -203,7 +207,7 @@ cp .env.example .env.local
 
 | Variable | Purpose | Required |
 | :--- | :--- | :--- |
-| `APP_URL` | Server-side base URL used for canonical metadata, JSON-LD schemas, `robots.txt`, and `sitemap.xml` | Optional (defaults to `https://peakphysio.com`) |
+| `APP_URL` | Explicit base URL override for canonical metadata, JSON-LD schemas, `robots.txt`, and `sitemap.xml` | Optional (auto-detects Vercel domain) |
 | `NEXT_PUBLIC_SITE_URL` | Fallback public base URL if `APP_URL` is unset | Optional |
 | `GEMINI_API_KEY` | Placeholder from template setup; unused by the active application | No |
 
@@ -226,6 +230,18 @@ npm run start
 
 # Clean Next.js build cache if needed
 npm run clean
+```
+
+### 6. Deploying to Vercel
+Peak Physio is preconfigured for zero-config Vercel deployments:
+- `vercel.json` targets the `nextjs` framework preset and places serverless API execution in `yyz1` (Toronto, Canada), while all static/SSG pages serve globally from the Vercel Edge Network.
+- `.vercelignore` excludes documentation screenshots (`docs/`) and local artifacts from deployment uploads.
+- `getSiteUrl()` automatically uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL` and `VERCEL_URL` system environment variables for canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt`.
+- `/api/appointments` emits `Cache-Control: no-store` on all responses so Vercel Edge never caches patient submissions.
+
+Deploy directly via Git integration or the Vercel CLI:
+```bash
+npx vercel --prod
 ```
 
 ---
@@ -273,6 +289,6 @@ Peak Physio is a complete frontend clinic website paired with a stateless reques
 
 ## Additional Information
 
-- **Security Headers**: `next.config.mjs` disables the `X-Powered-By` header (`poweredByHeader: false`) and applies `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` globally.
+- **Security Headers**: `next.config.mjs` disables `X-Powered-By` (`poweredByHeader: false`) and applies `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()` globally.
 - **Browser & Device Support**: Tested and styled for modern evergreen browsers (Chrome, Firefox, Safari, Edge) across desktop (`1440px`), tablet, and mobile viewports.
 - **Licensing**: No `LICENSE` file is currently included in the repository. All rights remain reserved unless an explicit open-source license is added.
