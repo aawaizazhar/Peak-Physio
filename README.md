@@ -174,7 +174,7 @@ An evidence-based physiotherapy clinic website and patient appointment request p
 ├── package.json                        # Project dependencies, Node >=20 engine, and npm scripts
 ├── postcss.config.mjs                  # PostCSS config with @tailwindcss/postcss and autoprefixer
 ├── tsconfig.json                       # Strict TypeScript compiler & @/* path alias config
-└── vercel.json                         # Vercel Next.js preset & Toronto (yyz1) serverless region
+└── vercel.json                         # Vercel Next.js preset & Canada East (yul1) serverless region
 ```
 
 ---
@@ -234,7 +234,7 @@ npm run clean
 
 ### 6. Deploying to Vercel (Default `.vercel.app` Domain)
 Peak Physio is preconfigured for zero-config deployment on Vercel's `.vercel.app` domain without attaching a custom domain or configuring environment variables:
-- `vercel.json` targets the `nextjs` framework preset and places serverless API execution in `yyz1` (Toronto, Canada), while all static/SSG pages serve globally from the Vercel Edge Network.
+- `vercel.json` targets the `nextjs` framework preset and places serverless API execution in `yul1` (Montréal, Canada), while all static/SSG pages serve globally from the Vercel Edge Network.
 - `.vercelignore` excludes documentation screenshots (`docs/`) and local artifacts from deployment uploads.
 - `getSiteUrl()` automatically uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (production `.vercel.app`) and `VERCEL_URL` (preview `.vercel.app`) system environment variables for canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt`.
 - `/api/appointments` emits `Cache-Control: no-store` on all responses so Vercel Edge never caches patient submissions.
