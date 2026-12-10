@@ -93,13 +93,16 @@ export const homeFaqs = [
 ] as const;
 
 export function getSiteUrl(): string {
+  const vercelHost =
+    process.env.VERCEL_ENV === 'production'
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+      : process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
   const raw =
-    process.env.APP_URL ||
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : undefined) ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ||
-    'https://peakphysio.com';
+    process.env.APP_URL?.trim() ||
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (vercelHost ? `https://${vercelHost}` : undefined) ||
+    'http://localhost:3000';
+
   return raw.replace(/\/+$/, '');
 }

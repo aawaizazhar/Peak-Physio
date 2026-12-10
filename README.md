@@ -197,9 +197,9 @@ npm install
 ```
 
 ### 3. Environment Configuration
-No environment variables are strictly required to run Peak Physio locally or on Vercel—`getSiteUrl()` automatically resolves `VERCEL_PROJECT_PRODUCTION_URL` and `VERCEL_URL` on Vercel deployments, falling back to `https://peakphysio.com` locally.
+No environment variables are required to run Peak Physio locally or on Vercel's `.vercel.app` domain—`getSiteUrl()` automatically resolves Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (production) and `VERCEL_URL` (preview) environment variables, falling back to `http://localhost:3000` locally.
 
-If you want canonical URLs, Open Graph tags, `robots.txt`, and `sitemap.xml` to point to a custom domain, copy `.env.example` to `.env.local`:
+Leave `APP_URL` and `NEXT_PUBLIC_SITE_URL` unset when deploying to Vercel's default `.vercel.app` subdomain so canonical URLs, Open Graph metadata, `robots.txt`, and `sitemap.xml` point directly to your `.vercel.app` address.
 
 ```bash
 cp .env.example .env.local
@@ -207,8 +207,8 @@ cp .env.example .env.local
 
 | Variable | Purpose | Required |
 | :--- | :--- | :--- |
-| `APP_URL` | Explicit base URL override for canonical metadata, JSON-LD schemas, `robots.txt`, and `sitemap.xml` | Optional (auto-detects Vercel domain) |
-| `NEXT_PUBLIC_SITE_URL` | Fallback public base URL if `APP_URL` is unset | Optional |
+| `APP_URL` | Optional URL override; leave unset on Vercel `.vercel.app` deployments | Optional |
+| `NEXT_PUBLIC_SITE_URL` | Fallback public base URL override if `APP_URL` is unset | Optional |
 | `GEMINI_API_KEY` | Placeholder from template setup; unused by the active application | No |
 
 ### 4. Start the Development Server
@@ -232,14 +232,14 @@ npm run start
 npm run clean
 ```
 
-### 6. Deploying to Vercel
-Peak Physio is preconfigured for zero-config Vercel deployments:
+### 6. Deploying to Vercel (Default `.vercel.app` Domain)
+Peak Physio is preconfigured for zero-config deployment on Vercel's `.vercel.app` domain without attaching a custom domain or configuring environment variables:
 - `vercel.json` targets the `nextjs` framework preset and places serverless API execution in `yyz1` (Toronto, Canada), while all static/SSG pages serve globally from the Vercel Edge Network.
 - `.vercelignore` excludes documentation screenshots (`docs/`) and local artifacts from deployment uploads.
-- `getSiteUrl()` automatically uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL` and `VERCEL_URL` system environment variables for canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt`.
+- `getSiteUrl()` automatically uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (production `.vercel.app`) and `VERCEL_URL` (preview `.vercel.app`) system environment variables for canonical URLs, Open Graph tags, `sitemap.xml`, and `robots.txt`.
 - `/api/appointments` emits `Cache-Control: no-store` on all responses so Vercel Edge never caches patient submissions.
 
-Deploy directly via Git integration or the Vercel CLI:
+Deploy directly via GitHub import in Vercel or the Vercel CLI:
 ```bash
 npx vercel --prod
 ```
