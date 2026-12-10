@@ -1,0 +1,6 @@
+{
+  "name": "Peak Physio",
+  "description": "Evidence-based physiotherapy clinic in Toronto, ON offering sports injury rehab, post-surgery recovery, manual therapy, and chronic pain care.",
+  "requestFramePermissions": [],
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
