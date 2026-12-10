@@ -2,7 +2,7 @@
 
 An evidence-based physiotherapy clinic website and patient appointment request platform designed for **Peak Physio** in Toronto, Ontario. Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**, the application pairs calm, high-legibility healthcare presentation—using a warm mineral (`#FAF9F6`) and deep forest (`#1F4A3B`) palette—with six specialized rehabilitation program pages, transparent assessment pricing (`$127` / 60 minutes), structured local SEO, and a validated booking and general inquiry workflow.
 
-**Live Preview:** [Peak Physio on AI Studio](https://ais-pre-urbzlcmwlodrrrh4wf2qie-283408739154.asia-southeast1.run.app)
+**Live Preview:** [aawaizazhar-peak-physio.vercel.app](https://aawaizazhar-peak-physio.vercel.app/)
 
 ---
 
