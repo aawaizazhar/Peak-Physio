@@ -102,7 +102,7 @@ export function getSiteUrl(): string {
     process.env.APP_URL?.trim() ||
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     (vercelHost ? `https://${vercelHost}` : undefined) ||
-    'http://localhost:3000';
+    'https://peak-physio.vercel.app';
 
   return raw.replace(/\/+$/, '');
 }

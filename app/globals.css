@@ -37,6 +37,16 @@
     color: var(--color-ink);
     text-wrap: balance;
   }
+
+  img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  img::selection {
+    background-color: transparent;
+  }
 }
 
 .tabular-nums {
